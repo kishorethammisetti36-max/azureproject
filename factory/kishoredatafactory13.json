@@ -1,0 +1,16 @@
+{
+	"name": "kishoredatafactory13",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "6ab5ff83-e28c-4acf-998f-29d49e5feaba",
+		"tenantId": "7815d550-8295-428f-a62d-8e41419bf912"
+	}
+}
