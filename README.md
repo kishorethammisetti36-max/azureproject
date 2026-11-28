@@ -1,2 +1,2 @@
 # azureproject
-E2@ data engineering project
+E2E data engineering project
