@@ -185,7 +185,10 @@
 									"type": "DatasetReference",
 									"parameters": {
 										"container": "output",
-										"folder": "customers",
+										"folder": {
+											"value": "@pipeline().parameters.table",
+											"type": "Expression"
+										},
 										"file_name": {
 											"value": "@concat(pipeline().parameters.table,'_',utcNow())",
 											"type": "Expression"
