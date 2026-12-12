@@ -1,0 +1,96 @@
+{
+	"name": "email_trigger",
+	"properties": {
+		"activities": [
+			{
+				"name": "Email_notification",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "email_body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://prod-25.southindia.logic.azure.com:443/workflows/437e738198e1485ebb93e50880d07d15/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=dTjwwFMkVub5MPkmWDxVAOVM0K2WiPkVMK49YC3J51E",
+					"body": {
+						"value": "@variables('body')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "email_subject",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "subject",
+					"value": {
+						"value": "@{pipeline().parameters.table_name} -@{pipeline().parameters.status}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "email_body",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "email_subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body",
+					"value": {
+						"value": "{\"email_recipient\":\"@{pipeline().parameters.email_recipient}\",\n\"subject\": \"@{variables('subject')}\",\n\"body\" : \"The table @{pipeline().parameters.table_name} has been ingested successfully\"\n}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"table_name": {
+				"type": "string"
+			},
+			"email_recipient": {
+				"type": "string"
+			},
+			"status": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"subject": {
+				"type": "String"
+			},
+			"body": {
+				"type": "String"
+			}
+		},
+		"annotations": []
+	}
+}
